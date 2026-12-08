@@ -23,7 +23,12 @@ function aeroControls(){
  rect(x+72,y,59,h,grad(x,y,0,h,[[0,'#f8c5b5'],[.12,'#efa58e'],[.46,'#e18b74'],[.52,'#c64b32'],[.78,'#d9583c'],[1,'#ef9c7c']]));
  rect(x+1,y+1,w-2,h-2,null,'rgba(255,255,255,.68)',[0,0,4,4]);
  for(const dx of [34,72]){rect(x+dx,y,1,h,'#7996a8');rect(x+dx+1,y+1,1,h-2,'rgba(255,255,255,.65)')}
- function glyph(cx,cy,kind){ctx.save();ctx.translate(cx,cy);ctx.lineJoin='miter';ctx.lineCap='square';ctx.shadowColor='rgba(255,255,255,.75)';ctx.shadowBlur=1;ctx.shadowOffsetY=.6;ctx.fillStyle='#263743';if(kind==='min'){ctx.fillRect(-5,4,10,1.7)}else if(kind==='max'){ctx.fillRect(-5,-4,10,2);ctx.fillRect(-5,-2,1,7);ctx.fillRect(4,-2,1,7);ctx.fillRect(-5,4,10,1)}else{ctx.shadowColor='rgba(95,32,20,.65)';ctx.shadowBlur=1;ctx.shadowOffsetY=.5;ctx.strokeStyle='#fff';ctx.lineWidth=1.65;ctx.beginPath();ctx.moveTo(-3.6,-3.6);ctx.lineTo(3.6,3.6);ctx.moveTo(3.6,-3.6);ctx.lineTo(-3.6,3.6);ctx.stroke()}ctx.restore()}
+ function glyph(cx,cy,kind){ctx.save();ctx.translate(cx,cy);ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle='#253746';ctx.fillStyle='#fff';ctx.lineWidth=1.15;
+ if(kind==='min'){ctx.beginPath();ctx.roundRect(-7,3,14,3.5,.65);ctx.fill();ctx.stroke()}
+ else if(kind==='max'){ctx.beginPath();ctx.rect(-7,-6,14,11);ctx.rect(-3.5,-2.5,7,5);ctx.fill('evenodd');ctx.stroke()}
+ else{ctx.beginPath();ctx.moveTo(-5.8,-5.8);ctx.lineTo(5.8,5.8);ctx.moveTo(5.8,-5.8);ctx.lineTo(-5.8,5.8);ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke()}
+ ctx.restore()}
+
  glyph(x+17,y+12,'min');glyph(x+53,y+12,'max');glyph(x+101.5,y+12,'close');ctx.restore();rect(x,y,w,h,null,'rgba(65,91,108,.55)',[0,0,5,5]);
 }
 function draw(){ctx.setTransform(c.width/W,0,0,c.height/H,0,0);ctx.clearRect(0,0,W,H);let mode=$('bgmode').value;if(mode==='original'&&original.complete&&original.naturalWidth)ctx.drawImage(original,0,0,W,H);else if(mode==='image'&&bgPic)cover(bgPic,0,0,W,H);else if(mode!=='transparent')rect(0,0,W,H,mode==='gradient'?grad(0,0,W,H,[[0,$('bg1').value],[1,$('bg2').value]]):$('bg1').value);
